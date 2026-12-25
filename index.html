@@ -117,9 +117,10 @@ const VITESSE_JOUEUR = 8.5;
 
 /* Note finale selon la part de kebabs complets réussis (1 = tous) */
 const NOTES = [[.62,'Kebab parfait'],[.45,'Très bon kebab'],[.27,'Kebab correct'],[.09,'Kebab un peu vide'],[0,'Du pain sec…']];
-/* Classement partagé : adresse d'une base Firebase Realtime Database, ex. 'https://mon-jeu.europe-west1.firebasedatabase.app'.
-   Vide = classement gardé sur ce téléphone seulement. */
-const CLASSEMENT_URL = '';
+/* Classement commun : projet Supabase « Kebab ». La clé « publishable » est faite pour être publique.
+   Ne jamais mettre ici la clé secrète. Vide = classement gardé sur ce téléphone seulement. */
+const SUPABASE_URL = 'https://srmgvodnrrbdajmbatny.supabase.co';
+const SUPABASE_CLE = 'sb_publishable_YJHx4Hy_qdCjII2bpUaAWA_c1nOizbv';
 /* Les toits : [largeur, longueur, trou avant, x, hauteur, options]
    cp: point de reprise   coach: nombre de Laurent   bonus: toit secret (-1 gauche, 1 droite)
    tristan: Tristan y fonce partout
@@ -592,15 +593,17 @@ const fmt=t=>(t/60|0)+':'+String(t%60|0).padStart(2,'0');
 let mt=0; const say=(s,d=1.6)=>{ $('msg').textContent=s; $('msg').className='on'; mt=d; };
 let S={nom:'',j:{},film:false}; try{ S={...S,...JSON.parse(localStorage.getItem('kebabrun2')||'{}')}; }catch(e){}
 const garder=()=>{ try{ localStorage.setItem('kebabrun2',JSON.stringify(S)); }catch(e){} };
-const moi=()=>S.j[S.nom] ||= {s:[0,0,0],max:0};
+const moi=()=>{ const j=S.j[S.nom] ||= {s:[0,0,0],max:0}; delete j.r; return j; };   // r : joueur vu seulement en ligne
 const total=j=>j.s.reduce((a,b)=>a+(+b||0),0), el=(t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; };
 let enLigne=false;
-async function synchro(){ if(!CLASSEMENT_URL) return; try{
-    if(S.nom&&total(moi())){ const r0=await fetch(`${CLASSEMENT_URL}/scores/${encodeURIComponent(S.nom)}.json`), d=await r0.json(); if(d&&Array.isArray(d.s)) moi().s=moi().s.map((v,i)=>Math.max(v,+d.s[i]||0)); await fetch(`${CLASSEMENT_URL}/scores/${encodeURIComponent(S.nom)}.json`,{method:'PUT',body:JSON.stringify({s:moi().s})}); }
-    const d=await (await fetch(CLASSEMENT_URL+'/scores.json')).json(); for(const n in d||{}) if(Array.isArray(d[n].s)){ const j=S.j[n] ||= {s:[0,0,0],max:0}; j.s=j.s.map((v,i)=>Math.max(v,+d[n].s[i]||0)); } enLigne=true; garder(); }catch(e){ enLigne=false; } }
+const api=async(chemin,corps)=>{ const a=new AbortController(), m=setTimeout(()=>a.abort(),8000); try{ const q=await fetch(SUPABASE_URL+'/rest/v1/'+chemin,{method:corps?'POST':'GET',headers:{apikey:SUPABASE_CLE,'Content-Type':'application/json'},body:corps&&JSON.stringify(corps),signal:a.signal}); if(!q.ok) throw Error(q.status); return corps?null:await q.json(); } finally{ clearTimeout(m); } };
+async function synchro(){ if(!SUPABASE_URL) return; try{
+    for(const [n,j] of Object.entries(S.j)) if(!j.r&&total(j)&&j.envoi!==total(j)){ try{ await api('rpc/envoyer_score',{p_pseudo:n,p_s1:j.s[0],p_s2:j.s[1],p_s3:j.s[2]}); j.envoi=total(j); }catch(e){} }
+    const l=await api('scores?select=pseudo,s1,s2,s3&limit=2000'); for(const n in S.j) if(S.j[n].r) delete S.j[n];
+    for(const {pseudo,s1,s2,s3} of l){ const j=S.j[pseudo] ||= {s:[0,0,0],max:0,r:1}; j.s=[s1,s2,s3].map((v,i)=>Math.max(+v||0,j.s[i]||0)); if(!j.r) j.envoi=total(j); } enLigne=true; garder(); }catch(e){ enLigne=false; } }
 function accueil(){ const j=S.nom?moi():{s:[0,0,0],max:0}; $('qui').textContent=S.nom?`Joueur : ${S.nom}`:'Choisis ton pseudo.'; $('bNom').textContent=S.nom?'Changer':'Mon pseudo';
   $('nivs').replaceChildren(...NIVEAUX.map((n,i)=>{ const ok=i<=j.max, b=el('button',ok?'niv':'niv ferme'); b.disabled=!ok; b.append(el('b','',i+1),el('span','',n.nom),el('small','',ok?(j.s[i]?j.s[i]+' pts':n.diff):'Bloqué')); b.onclick=()=>jouer(i); return b; })); }
-function rang(){ const l=Object.entries(S.j).map(([n,j])=>[n,total(j),j]).filter(a=>a[1]).sort((a,b)=>b[1]-a[1]).slice(0,20); $('liste').replaceChildren(...(l.length?l.map(([n,t,j],i)=>{ const o=el('li',n===S.nom?'moi':''); o.append(el('b','',i+1),el('span','',n),el('small','',j.s.map(v=>v||'–').join(' / ')),el('strong','',t)); return o; }):[el('li','vide','Pas encore de score. À toi de jouer !')])); $('ou').textContent=enLigne?'Classement partagé entre tous les joueurs.':'Meilleurs scores des 3 niveaux, sur ce téléphone.'; }
+function rang(){ const l=Object.entries(S.j).map(([n,j])=>[n,total(j),j]).filter(a=>a[1]).sort((a,b)=>b[1]-a[1]).slice(0,20); $('liste').replaceChildren(...(l.length?l.map(([n,t,j],i)=>{ const o=el('li',n===S.nom?'moi':''); o.append(el('b','',i+1),el('span','',n),el('small','',j.s.map(v=>v||'–').join(' / ')),el('strong','',t)); return o; }):[el('li','vide','Pas encore de score. À toi de jouer !')])); $('ou').textContent=enLigne?'Total des 3 niveaux, tous joueurs confondus.':'Hors ligne : scores enregistrés sur ce téléphone.'; }
 function spawn(){ if(kass) Object.assign(kass,{x:kass.hx,z:kass.hz,st:'guette',t:0}); plats.forEach(p=>p.casse&&retablir(p)); const p=cps[G.cp]; Object.assign(P,{x:p.x,y:p.top,z:p.z+p.d/2-2.6,vx:0,vy:0,vz:0,on:p,sol:p.top,stun:0,face:0,buf:0}); G.inv=2; G.freeze=.5; coachs.forEach(c=>Object.assign(c,{x:c.hx,z:c.hz,st:'bar',t:0,vx:0,vz:0})); }
 // Compare au n°1 du classement (total des 3 niveaux)
 function verdict(){ const autres=Object.entries(S.j).filter(([n])=>n!==S.nom).sort((a,b)=>total(b[1])-total(a[1])), top=autres[0], premier=!top||total(moi())>=total(top[1]);
@@ -747,7 +750,7 @@ $('bSkip').onclick=()=>{ G.st='pause'; son0(); start(); };
 $('bRang').onclick=async()=>{ aller('rang'); await synchro(); if(G.st==='rang') rang(); };
 const propre=t=>t.replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,12);
 function prendre(n){ S.nom=n; moi(); garder(); document.activeElement?.blur(); const f=apres; apres=null; if(f) f(); else menu(); }
-$('bNom').onclick=()=>{ $('iNom').value=S.nom; $('anciens').replaceChildren(...Object.keys(S.j).filter(n=>n!==S.nom).slice(0,6).map(n=>{ const b=el('button','',n); b.type='button'; b.onclick=()=>prendre(n); return b; })); aller('nom'); };
+$('bNom').onclick=()=>{ $('iNom').value=S.nom; $('anciens').replaceChildren(...Object.keys(S.j).filter(n=>n!==S.nom&&!S.j[n].r).slice(0,6).map(n=>{ const b=el('button','',n); b.type='button'; b.onclick=()=>prendre(n); return b; })); aller('nom'); };
 $('fNom').onsubmit=e=>{ e.preventDefault(); const n=propre($('iNom').value); if(!n){ $('iNom').focus(); return; } prendre(n); }; $('bPause').onclick=pause; $('bRes').onclick=()=>{ document.activeElement?.blur(); G.st='play'; ui(); };
 $('bSon').onclick=()=>{ son=!son; $('ondes').style.display=son?'':'none'; $('bSon').setAttribute('aria-label',son?'Couper le son':'Remettre le son'); $('bSon').blur(); };
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) pause(); });
