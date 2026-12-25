@@ -11,14 +11,14 @@
 @font-face{font-family:Rubik;font-weight:700;src:url(rubik700.woff2);font-display:swap}
 :root{--ink:#14213d;--paper:#fffaf0;--coral:#ff5a3c;--green:#8ede2b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#ffcc92;color:var(--ink);font:500 16px/1.4 Rubik,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#ffcc92;color:var(--ink);font:500 16px/1.4 Rubik,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 h1,h2{font-family:"Lilita One",Rubik,sans-serif;font-weight:400;line-height:1;margin:0}
 button{font:700 18px Rubik,sans-serif;color:var(--ink);border:0;cursor:pointer;touch-action:none}
 button:focus-visible{outline:4px solid var(--coral);outline-offset:3px}
 [hidden]{display:none!important}
 
-#hud{position:fixed;inset:0 0 auto;padding:8px 12px 0;display:grid;grid-template-columns:1fr auto;gap:7px 8px;pointer-events:none}
+#hud{z-index:2;position:fixed;inset:0 0 auto;padding:8px 12px 0;display:grid;grid-template-columns:1fr auto;gap:7px 8px;pointer-events:none}
 #stats{display:flex;align-items:center;gap:5px}
 #stats div{background:var(--ink);color:#fff;border-radius:11px;padding:7px 8px;font-size:14px;white-space:nowrap}
 #stats b{font-variant-numeric:tabular-nums}
@@ -35,10 +35,11 @@ button:focus-visible{outline:4px solid var(--coral);outline-offset:3px}
 #msg{position:fixed;left:16px;right:16px;top:128px;text-align:center;font:400 24px/1.1 "Lilita One",sans-serif;color:#fff;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;pointer-events:none;opacity:0;transition:opacity .2s}
 #msg.on{opacity:1}
 
-#stick{position:fixed;left:22px;bottom:34px;width:132px;height:132px;border-radius:50%;background:#14213d66;border:4px solid #fff;touch-action:none}
+#zone{position:fixed;inset:0;touch-action:none}
+#stick{position:fixed;left:22px;bottom:52px;width:132px;height:132px;pointer-events:none;border-radius:50%;background:#14213d66;border:4px solid #fff;touch-action:none}
 #knob{position:absolute;left:34px;top:34px;width:56px;height:56px;border-radius:50%;background:#fff;pointer-events:none}
-#jump{position:fixed;right:22px;bottom:44px;width:112px;height:112px;border-radius:50%;background:var(--coral);border:4px solid #fff;font:400 24px "Lilita One",sans-serif}
-#jump:active{background:#ffc23d}
+#jump{position:fixed;right:20px;bottom:58px;width:120px;height:120px;pointer-events:none;border-radius:50%;background:var(--coral);border:4px solid #fff;font:400 24px "Lilita One",sans-serif}
+#jump.on{background:#ffc23d}
 
 .panel{position:fixed;inset:0;overflow:auto;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 20px 34px}
 .panel>div,.panel form>div{width:100%;max-width:440px;margin:0 auto;background:var(--paper);border-radius:26px;padding:24px 22px;display:flex;flex-direction:column;gap:14px}
@@ -48,6 +49,7 @@ button:focus-visible{outline:4px solid var(--coral);outline-offset:3px}
 #cine{position:fixed;inset:0;pointer-events:none}#cine::before,#cine::after{content:"";position:absolute;left:0;right:0;background:var(--ink)}#cine::before{top:0;height:64px}#cine::after{bottom:0;height:150px}
 #leg{position:absolute;left:22px;right:22px;bottom:0;height:150px;display:grid;place-items:center;margin:0;color:#fff;font:400 23px/1.2 "Lilita One",sans-serif;text-align:center;z-index:1}
 #bSkip{position:absolute;right:12px;top:9px;height:46px;padding:0 18px;border-radius:14px;background:var(--paper);pointer-events:auto;z-index:1}
+#snap{background:#ffc23d;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.3}
 #nivs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.niv{background:var(--coral);border-radius:16px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:112px;font-size:15px;line-height:1.15}.niv b{font:400 32px/1 "Lilita One",sans-serif}.niv span{flex:1}.niv small{font-size:13px;font-weight:500}.ferme{background:#d9d2c3;color:#5b5f6b;cursor:default}
 .duo{display:flex;gap:8px;align-items:center}.duo>*{flex:1}.duo p{font-size:15px}.duo .alt{padding:0 12px;font-size:16px}
 .panel{touch-action:pan-y}.panel button{touch-action:manipulation}
@@ -75,12 +77,13 @@ input{font:700 20px Rubik,sans-serif;color:var(--ink);width:100%;height:58px;bor
   <div id="track"><i id="tp"></i><svg width="26" height="26" viewBox="0 0 26 26" aria-label="Le resto"><path d="M13 1v24" stroke="#14213d" stroke-width="3"/><path d="M5 4h16l-3 17H8z" fill="#c8662c" stroke="#14213d" stroke-width="3" stroke-linejoin="round"/></svg></div>
 </div>
 <div id="msg" role="status"></div>
-<div id="ctrl" hidden><div id="stick"><div id="knob"></div></div><button id="jump">Sauter</button></div>
+<div id="ctrl" hidden><div id="zone"></div><div id="stick"><div id="knob"></div></div><button id="jump">Sauter</button></div>
 
 <div id="cine" hidden><button id="bSkip">Passer</button><p id="leg"></p></div>
 <div class="panel" id="pStart"><div>
   <h1>Le meilleur kebab de Savigny</h1>
   <p>Ramasse les 6 ingrédients et file au resto, avant que Laurent le gourmand croque ton stock.</p>
+  <p id="snap" hidden>Tu es dans une appli : pour jouer plus à l'aise, ouvre la page dans Safari ou Chrome.</p>
   <div id="nivs"></div>
   <div class="duo"><p id="qui"></p><button class="alt" id="bNom" style="flex:none"></button></div>
   <button class="alt" id="bRang">Classement</button>
@@ -731,14 +734,26 @@ function draw(dt){
 }
 
 // Commandes
-const stick=$('stick'), knob=$('knob'); let sid=null;
-function resetStick(){ sid=null; inp.x=inp.y=0; knob.style.transform=''; }
-function mv(e){ const r=stick.getBoundingClientRect(); let x=(e.clientX-r.left-r.width/2)/46, y=(e.clientY-r.top-r.height/2)/46; const l=Math.hypot(x,y); if(l>1){ x/=l; y/=l; } knob.style.transform=`translate(${x*40}px,${y*40}px)`; inp.x=l<.15?0:x; inp.y=l<.15?0:y; }
-stick.addEventListener('pointerdown',e=>{ e.preventDefault(); sid=e.pointerId; try{stick.setPointerCapture(sid);}catch(_){} mv(e); });
-stick.addEventListener('pointermove',e=>{ if(e.pointerId===sid) mv(e); });
-for(const n of ['pointerup','pointercancel']) stick.addEventListener(n,e=>{ if(e.pointerId===sid) resetStick(); });
-$('jump').addEventListener('pointerdown',e=>{ e.preventDefault(); inp.jump=inp.held=true; });
-for(const n of ['pointerup','pointercancel','pointerleave']) $('jump').addEventListener(n,()=>inp.held=false);
+/* Moitié gauche : joystick, où que le doigt se pose. Moitié droite : sauter. */
+const stick=$('stick'), knob=$('knob'), tact=$('zone'); let sid=null, jid=null, cx=0, cy=0;
+function resetStick(){ sid=jid=null; inp.x=inp.y=0; inp.held=false; knob.style.transform=stick.style.transform=''; $('jump').className=''; }
+function mv(X,Y){ let x=(X-cx)/46, y=(Y-cy)/46; const l=Math.hypot(x,y); if(l>1){ x/=l; y/=l; } knob.style.transform=`translate(${x*40}px,${y*40}px)`; inp.x=l<.15?0:x; inp.y=l<.15?0:y; }
+function appui(id,X,Y){
+  if(X<innerWidth*.5){ if(sid!==null) return; sid=id; stick.style.transform=''; const q=stick.getBoundingClientRect(); cx=q.left+q.width/2; cy=q.top+q.height/2;
+    if(Math.hypot(X-cx,Y-cy)>q.width*.62){ const nx=clamp(X,q.width/2,innerWidth*.5), ny=clamp(Y+40,150,innerHeight-q.height/2); stick.style.transform=`translate(${nx-cx}px,${ny-cy}px)`; cx=nx; cy=ny; } mv(X,Y); }
+  else { jid=id; inp.jump=inp.held=true; $('jump').className='on'; } }
+function leve(id){ if(id===sid){ sid=null; inp.x=inp.y=0; knob.style.transform=stick.style.transform=''; } if(id===jid){ jid=null; inp.held=false; $('jump').className=''; } }
+if('ontouchstart' in window){ // doigts : on empêche la page de défiler ou de se fermer
+  const tous=(e,f)=>{ e.preventDefault(); e.stopPropagation(); for(const t of e.changedTouches) f(t); }, opt={passive:false};
+  tact.addEventListener('touchstart',e=>tous(e,t=>appui(t.identifier,t.clientX,t.clientY)),opt);
+  tact.addEventListener('touchmove',e=>tous(e,t=>{ if(t.identifier===sid) mv(t.clientX,t.clientY); }),opt);
+  for(const n of ['touchend','touchcancel']) tact.addEventListener(n,e=>tous(e,t=>leve(t.identifier)),opt);
+  document.addEventListener('touchmove',e=>{ const l=e.target.closest?.('#liste,.panel'); if(!l||l.scrollHeight<=l.clientHeight+1) e.preventDefault(); },opt);
+  document.addEventListener('gesturestart',e=>e.preventDefault(),opt);
+}
+tact.addEventListener('pointerdown',e=>{ if(e.pointerType==='touch') return; e.preventDefault(); try{ tact.setPointerCapture(e.pointerId); }catch(_){} appui(e.pointerId,e.clientX,e.clientY); });
+tact.addEventListener('pointermove',e=>{ if(e.pointerType!=='touch'&&e.pointerId===sid) mv(e.clientX,e.clientY); });
+for(const n of ['pointerup','pointercancel']) tact.addEventListener(n,e=>{ if(e.pointerType!=='touch') leve(e.pointerId); });
 const keys={}; const kd=()=>{ inp.x=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0); inp.y=(keys.ArrowDown||keys.KeyS?1:0)-(keys.ArrowUp||keys.KeyW?1:0); const l=Math.hypot(inp.x,inp.y)||1; inp.x/=l; inp.y/=l; };
 addEventListener('keydown',e=>{ if(G.st!=='play') return; if(e.code==='Space'){ e.preventDefault(); if(!e.repeat) inp.jump=inp.held=true; } else if(e.code==='Escape') pause(); else { if(e.code.startsWith('Arrow')) e.preventDefault(); keys[e.code]=true; kd(); } });
 addEventListener('keyup',e=>{ if(e.code==='Space') inp.held=false; else if(keys[e.code]){ keys[e.code]=false; kd(); } });
@@ -760,6 +775,7 @@ addEventListener('resize',size); size();
 
 let last=0, acc=0, tourne=true;
 function loop(now){ if(!tourne) return; const dt=Math.min(.05,(now-last)/1000||0); last=now; if(G.st!=='pause'){ acc+=dt; while(acc>=1/120){ update(1/120); acc-=1/120; } draw(dt); } musique(); requestAnimationFrame(loop); }
+$('snap').hidden=!/Snapchat|Instagram|FBAN|FBAV|FB_IAB|Messenger|TikTok|musical_ly/i.test(navigator.userAgent);
 construire(0); ui(); synchro();
 requestAnimationFrame(loop);
 </script>
