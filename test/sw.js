@@ -1,8 +1,11 @@
-// Garde une copie du jeu pour l'ouvrir sans réseau. Le réseau passe toujours en premier.
-const NOM = 'kebab-test-14';
-self.addEventListener('install', () => self.skipWaiting());
+// Garde le jeu dans le téléphone pour l'ouvrir sans réseau. Le réseau passe en premier, sauf pour la musique.
+const NOM = 'kebab-test-15', MUSIQUE = 'kebab-musique-test-1';
+const FICHIERS = ['./', 'manifest.webmanifest', 'icones.webp', 'icone-180.png', 'icone-192.png', 'icone-512.png', '../three.min.js', '../lilita.woff2', '../rubik500.woff2', '../rubik700.woff2'];
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(NOM).then(k => k.addAll(FICHIERS.map(u => new Request(u, { cache: 'reload' }))))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(n => n.startsWith('kebab-test-') && n !== NOM).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); caches.open(NOM).then(k => k.put(e.request, c)); } return r; }).catch(() => caches.match(e.request, { ignoreSearch: true })));
+  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  const reseau = nom => fetch(e.request).then(r => { if (r.status === 200) { const c = r.clone(); caches.open(nom).then(k => k.put(e.request, c)); } return r; });
+  if (u.pathname.includes('/musique/')) { e.respondWith(caches.match(e.request).then(r => r || reseau(MUSIQUE))); return; }
+  e.respondWith(reseau(NOM).catch(() => caches.match(e.request, { ignoreSearch: true })));
 });
