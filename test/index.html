@@ -98,7 +98,7 @@ button:disabled{opacity:.55}
 #liste li small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#liste li i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px}
 .ligne{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;font-weight:700}.ligne .alt{padding:0 16px;font-size:16px;white-space:nowrap;flex:none}
 #pAuth{padding:14px 16px 24px}#pAuth form>div{gap:9px;padding:16px 18px}#pAuth h2{font-size:30px}#pAuth input{height:52px}
-@media (max-height:520px){#lancer{bottom:26px;right:160px;width:72px;height:72px}#effets{bottom:170px}#pTitre{padding:5vh 24px 4vh}#infoP span{min-height:0}#choix{display:none}.niv{min-height:62px}.niv span{display:none}#socle{max-height:62vh}}
+@media (max-height:520px){#lancer{bottom:26px;right:160px;width:72px;height:72px}#effets{bottom:170px}#pTitre{padding:5vh 24px 4vh}#infoP span{min-height:0}.niv{min-height:62px}.niv span{display:none}#socle{width:56%!important;margin:auto 10px 0 auto!important}#choix{position:fixed;left:0;bottom:24px;width:42%;padding:0 16px}}
 #zone,#stick,#jump{z-index:1}#lancer{z-index:2}
 </style>
 </head>
@@ -536,7 +536,7 @@ if(n<3) laBande(n,scene);
 else { const p=plats[plats.length-1]; gradins(p,scene); sol(0,-20,260,170,0xcbb79a); for(const s of [-1,1]) sol(s*20,-20,7,170,0x5d6470,.1);
   const mur=COLS.map(()=>[]), toit=[], tr=[], fe=[]; for(let z=44;z>-100;z-=10) for(const s of [-1,1]) for(let k=0;k<3;k++){ const x=s*(29+k*13+rnd()*3), h=.9+rnd()*.7; mur[rnd()*5|0].push([x,SOL+2.4*h,z,1,h,1]); toit.push([x,SOL+4.8*h,z]); if(rnd()>.4){ tr.push([x-s*6,SOL+1.2,z+5]); fe.push([x-s*6,SOL+3.6,z+5]); } }
   const gm=facade(7,4.8,7); mur.forEach((l,c)=>semis(gm,[wallM[c],wallM[c],roofM,roofM,wallM[c],wallM[c]],l)); semis(new T.CylinderGeometry(.01,5.45,2.6,4,1).rotateY(Math.PI/4).translate(0,1.3,0),mat(0xb5533a),toit); semis(new T.CylinderGeometry(.22,.32,2.6,7),mat(0x7a5236),tr); semis(new T.IcosahedronGeometry(1.9,1),mat(0x5fa548),fe);
-  const a=[]; for(let k=0;k<3;k++) for(let q=0;q<=18;q++){ const u=q/9-1; a.push([u*10.4,p.top+6.6+u*u*2.2,p.z+7-k*6]); } semis(new T.SphereGeometry(.17,8,6),basic(0xffe27a),a); }
+  const a=[]; for(let k=0;k<3;k++) for(let q=0;q<=18;q++){ const u=q/9-1; a.push([u*10.4,p.top+6.6+u*u*2.2,p.z-5-k*3]); } semis(new T.SphereGeometry(.17,8,6),basic(0xffe27a),a); }
 for(const [o] of movers){ fusionne(o); libre(o); } for(const q of plats) if(q.bouge||q.monte||q.casse){ fusionne(q.g); libre(q.g); }
 fusionne(scene);
   piles=FORMES.map((g,k)=>{ const m=new T.InstancedMesh(g.clone(),vm,pills.filter(p=>p.k===k).length); m.castShadow=true; m.frustumCulled=false; scene.add(m); return m; });
