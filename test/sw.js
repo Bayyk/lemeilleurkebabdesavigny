@@ -1,5 +1,5 @@
 // Garde le jeu dans le téléphone pour l'ouvrir sans réseau. Le réseau passe en premier, sauf pour la musique.
-const NOM = 'kebab-test-20', MUSIQUE = 'kebab-musique-test-1';
+const NOM = 'kebab-test-21', MUSIQUE = 'kebab-musique-test-1';
 const FICHIERS = ['./', 'manifest.webmanifest', 'icones.webp', 'chargement/d-fond.webp', 'chargement/d-0.webp', 'chargement/d-1.webp', 'chargement/d-2.webp', 'chargement/d-3.webp', 'chargement/a-chef.webp', 'chargement/b-four.webp', 'chargement/b-viande.webp', 'chargement/b-chef.webp', 'chargement/c-fond.webp', 'chargement/c-chef.webp', 'chargement/c-laurent.webp', 'icone-180.png', 'icone-192.png', 'icone-512.png', '../three.min.js', '../lilita.woff2', '../rubik500.woff2', '../rubik700.woff2'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(NOM).then(k => k.addAll(FICHIERS.map(u => new Request(u, { cache: 'reload' }))))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(n => n.startsWith('kebab-test-') && n !== NOM).map(n => caches.delete(n)))).then(() => self.clients.claim())));
