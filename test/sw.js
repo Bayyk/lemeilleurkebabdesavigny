@@ -1,5 +1,5 @@
 // Garde une copie du jeu pour l'ouvrir sans réseau. Le réseau passe toujours en premier.
-const NOM = 'kebab-test-11';
+const NOM = 'kebab-test-12';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(n => n.startsWith('kebab-test-') && n !== NOM).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
