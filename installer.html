@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Installer Le meilleur kebab</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Installe le jeu sur ton téléphone, sans passer par un store.">
+<meta property="og:title" content="Le meilleur kebab">
+<meta property="og:description" content="Installe le jeu sur ton téléphone, sans passer par un store.">
+<meta property="og:image" content="https://bayyk.github.io/lemeilleurkebabdesavigny/icone-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" type="image/png" href="icone-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kebab">
+<meta name="theme-color" content="#15163a">
+<style>
+@font-face{font-family:"Lilita One";src:url(lilita.woff2);font-display:swap}
+@font-face{font-family:Rubik;font-weight:500;src:url(rubik500.woff2);font-display:swap}
+@font-face{font-family:Rubik;font-weight:700;src:url(rubik700.woff2);font-display:swap}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;background:#15163a;color:#fff;font:500 17px/1.45 Rubik,system-ui,sans-serif;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top)) 20px calc(110px + env(safe-area-inset-bottom))}
+main{width:100%;max-width:400px;text-align:center}
+.ic{width:132px;height:132px;border-radius:30px;display:block;margin:0 auto 16px;box-shadow:0 14px 34px #0007}
+h1{font:400 34px/1.05 "Lilita One",Rubik,sans-serif;margin:0 0 6px}
+p{margin:0 0 20px;color:#c9cdf2}
+.go{display:block;width:100%;border:0;border-radius:18px;padding:16px;font:400 22px/1.1 "Lilita One",Rubik,sans-serif;background:#ffc23d;color:#14213d;box-shadow:0 5px 0 #c98a10;cursor:pointer;text-decoration:none}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 #c98a10}
+.go:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+ol{list-style:none;margin:0 0 20px;padding:0;text-align:left;display:grid;gap:10px;counter-reset:n}
+li{counter-increment:n;background:#24265a;border-radius:16px;padding:13px 14px;display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center}
+li::before{content:counter(n);width:30px;height:30px;border-radius:50%;background:#ff5a3c;font-weight:700;display:grid;place-items:center}
+li svg{width:28px;height:28px;fill:none;stroke:#8fc2ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.large{grid-template-columns:30px 1fr}.large .barre{grid-column:1/-1;width:100%;height:auto}
+.note{font-size:15px;margin:18px 0 0}.lien{display:inline-block;margin-top:18px;color:#ffd97a}
+.qr{background:#fff;border-radius:22px;padding:12px;width:220px;margin:0 auto 20px}.qr svg{display:block;width:100%;height:auto}
+</style>
+</head>
+<body>
+<main>
+<img class="ic" src="icone-512.png" alt="Le chef et son kebab">
+<h1>Le meilleur kebab</h1>
+
+<section id="android" hidden>
+<p>Installe le jeu sur ton téléphone.</p>
+<button class="go" id="bouton" hidden>Installer le jeu</button>
+<ol id="menu" hidden><li><span>Ouvre le menu de Chrome, en haut à droite</span><svg viewBox="0 0 24 24"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="4"/></svg></li><li><span>Touche <b>Ajouter à l'écran d'accueil</b>, puis <b>Installer</b></span><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 8v7M9 12l3 3 3-3"/></svg></li></ol>
+</section>
+
+<section id="ios" hidden>
+<p id="intro">Quelques gestes et le jeu est sur ton iPhone.</p>
+<ol>
+<li data-v="27" class="large"><span>En bas de l'écran, touche les <b>trois traits</b> à gauche de l'adresse</span><svg class="barre" viewBox="0 0 300 62" role="img" aria-label="La barre de Safari, avec les trois traits entourés"><rect x="2" y="9" width="58" height="44" rx="22" fill="#8c8cad" stroke="none"/><path d="M24 24l-7 7 7 7M40 24l7 7-7 7" stroke="#14152e"/><rect x="68" y="9" width="168" height="44" rx="22" fill="#2b2b3d" stroke="none"/><path d="M84 25h16M84 31h16M84 37h12" stroke="#fff"/><text x="172" y="36" fill="#fff" stroke="none" font-size="14" text-anchor="middle">bayyk.github.io</text><rect x="244" y="9" width="52" height="44" rx="22" fill="#8c8cad" stroke="none"/><path d="M264 25h11v11h-11zM268 40h11V29" stroke="#14152e"/><circle cx="92" cy="31" r="21" stroke="#ff5a3c" stroke-width="4"/></svg></li>
+<li data-v="26"><span>En bas de l'écran, touche les <b>trois points</b> à droite de l'adresse</span><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg></li>
+<li data-v="27 26"><span>Touche <b>Partager</b></span><svg viewBox="0 0 24 24"><path d="M12 15V3M8 6.500l4-3.500 4 3.500M8 10H5.500v11h13V10H16"/></svg></li>
+<li data-v="autre"><span>Touche le bouton <b>Partager</b>, dans la barre du navigateur</span><svg viewBox="0 0 24 24"><path d="M12 15V3M8 6.500l4-3.500 4 3.500M8 10H5.500v11h13V10H16"/></svg></li>
+<li><span>Choisis <b>Sur l'écran d'accueil</b>. S'il n'est pas là, fais défiler ou touche la flèche vers le bas.</span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg></li>
+<li><span>Touche <b>Ajouter</b></span><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></li>
+</ol>
+<p class="note" data-v="27 26">Tu vois déjà le bouton Partager ? Touche-le directement. Sinon, garde le doigt appuyé sur l'adresse.</p>
+<p class="note">Rien ne marche ? Tu es peut-être dans Snapchat ou Instagram : ouvre ce lien dans Safari.</p>
+</section>
+
+<section id="pc" hidden>
+<p>Scanne ce code avec ton téléphone pour installer le jeu.</p>
+<div class="qr" role="img" aria-label="Code à scanner pour ouvrir cette page sur le téléphone"><svg xmlns="http://www.w3.org/2000/svg" width="205" height="205" class="segno"><g transform="scale(5)"><path fill="#fff" d="M0 0h41v41h-41z"/><path class="qrline" stroke="#14213d" d="M2 2.5h7m1 0h1m1 0h2m2 0h2m3 0h3m4 0h2m2 0h7m-37 1h1m5 0h1m4 0h1m4 0h4m2 0h5m3 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m4 0h1m2 0h4m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h1m3 0h1m1 0h1m4 0h4m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m3 0h2m1 0h3m4 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h3m3 0h1m1 0h2m1 0h1m8 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h1m2 0h6m3 0h2m2 0h1m-25 1h1m3 0h1m1 0h3m2 0h1m1 0h1m2 0h1m2 0h2m2 0h1m4 0h6m2 0h1m-36 1h2m4 0h4m1 0h2m3 0h3m2 0h1m1 0h6m2 0h1m1 0h2m-36 1h1m1 0h2m1 0h2m1 0h2m1 0h2m2 0h1m3 0h1m1 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m-34 1h1m1 0h1m3 0h3m3 0h9m1 0h1m3 0h1m1 0h4m1 0h2m-36 1h2m1 0h2m1 0h3m2 0h1m1 0h2m1 0h2m3 0h2m1 0h1m4 0h3m2 0h3m-36 1h2m4 0h4m1 0h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h3m3 0h2m-34 1h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h1m2 0h1m2 0h2m2 0h3m1 0h4m-35 1h1m1 0h3m3 0h2m5 0h1m1 0h2m1 0h1m1 0h1m1 0h1m5 0h3m1 0h3m-36 1h1m4 0h2m1 0h3m1 0h1m4 0h2m2 0h3m2 0h1m1 0h3m1 0h4m-37 1h2m1 0h2m2 0h2m1 0h1m1 0h2m2 0h1m2 0h3m5 0h3m2 0h2m1 0h1m-35 1h1m2 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h3m1 0h2m5 0h3m1 0h1m-29 1h1m1 0h1m1 0h4m1 0h2m3 0h2m2 0h1m2 0h1m2 0h1m4 0h1m1 0h2m-35 1h3m2 0h1m1 0h1m3 0h2m1 0h1m1 0h1m1 0h6m2 0h1m1 0h3m2 0h1m-35 1h2m1 0h3m2 0h2m4 0h5m4 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m-34 1h1m1 0h4m1 0h2m2 0h1m1 0h2m1 0h1m2 0h4m1 0h2m3 0h4m-33 1h1m2 0h1m1 0h3m2 0h4m4 0h2m1 0h1m4 0h2m1 0h2m1 0h1m-35 1h2m2 0h1m1 0h3m3 0h1m3 0h1m3 0h1m2 0h2m2 0h1m1 0h3m1 0h2m1 0h1m-37 1h3m4 0h1m4 0h2m4 0h2m2 0h1m1 0h5m3 0h3m-32 1h5m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m2 0h8m-31 1h3m1 0h3m2 0h1m2 0h3m1 0h3m1 0h1m2 0h2m3 0h2m1 0h1m1 0h1m-37 1h2m1 0h2m1 0h3m2 0h1m2 0h1m2 0h1m2 0h3m1 0h1m2 0h9m-28 1h1m3 0h5m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m3 0h1m-33 1h7m1 0h4m2 0h4m5 0h1m2 0h1m1 0h1m1 0h1m1 0h1m-33 1h1m5 0h1m2 0h1m1 0h2m3 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h4m4 0h1m3 0h3m3 0h7m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m2 0h1m3 0h1m2 0h3m2 0h4m1 0h3m2 0h2m-36 1h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m2 0h4m1 0h1m1 0h1m2 0h1m3 0h2m-36 1h1m5 0h1m2 0h1m1 0h4m2 0h2m2 0h1m1 0h2m2 0h1m1 0h1m2 0h4m-36 1h7m1 0h1m6 0h1m1 0h1m1 0h6m1 0h2m1 0h3m2 0h3"/></g></svg>
+
+</div>
+</section>
+
+<section id="fait" hidden>
+<p>C'est installé. Cherche l'icône du chef sur ton écran d'accueil.</p>
+</section>
+
+<a class="lien" href="./">Jouer dans le navigateur</a>
+<p class="note">Après la première partie, le jeu solo marche aussi sans connexion.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id), voir = id => ['android', 'ios', 'pc', 'fait'].forEach(s => $(s).hidden = s !== id);
+if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) location.replace('./');
+const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+// Safari 27 range Partager derrière les trois traits, Safari 26 derrière les trois points
+const v = /CriOS|FxiOS|EdgiOS|iPad|Macintosh/.test(ua) ? 0 : +(/Version\/(\d+)/.exec(ua) || [])[1] || 0, cas = v >= 27 ? '27' : v === 26 ? '26' : 'autre';
+document.querySelectorAll('[data-v]').forEach(e => e.hidden = !e.dataset.v.split(' ').includes(cas));
+let invite = null;
+voir(ios ? 'ios' : /Android/.test(ua) ? 'android' : 'pc');
+// Chrome propose l'installation après quelques instants ; sinon, on montre le chemin par le menu
+const attente = setTimeout(() => { $('menu').hidden = !!invite; }, 2500);
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); invite = e; clearTimeout(attente); $('menu').hidden = true; $('bouton').hidden = false; if (!ios) voir('android'); });
+$('bouton').onclick = async () => { if (!invite) return; invite.prompt(); const c = await invite.userChoice; invite = null; $('bouton').hidden = true; if (c.outcome !== 'accepted') $('menu').hidden = false; };
+addEventListener('appinstalled', () => voir('fait'));
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
