@@ -114,6 +114,7 @@
     M.was = etat;
     if (x || y || etat.some((b,i) => P1(i) || b && i < 4)) { if (!M.actif) { allume(true); toast(`Manette : ${L[0]} sauter, ${L[2]} taper, ${L[3]} lancer`); if (!jeu && !resto) suivre(); } }
     if (!M.actif) return;
+    if ((x || y || etat.includes(true)) && typeof actifT !== 'undefined') actifT = now; // le jeu ralentit l'image quand personne ne joue
     if (jeu || resto) {
       if (M.cur) vise(null); M.st = ''; M.dir = '-';
       if (x || y || M.bouge) { inp.x = x; inp.y = y; M.bouge = !!(x || y); }
