@@ -4715,5 +4715,6 @@ if('serviceWorker' in navigator&&location.protocol==='https:') navigator.service
 // Jeu installé : on garde aussi les musiques dans le téléphone, une par une, pour jouer sans réseau
 if((matchMedia('(display-mode: standalone)').matches||navigator.standalone)&&navigator.serviceWorker) navigator.serviceWorker.ready.then(()=>setTimeout(async()=>{ for(const n in PISTES) await fetch('musique/'+n+'.mp3').then(r=>r.arrayBuffer()).catch(()=>{}); },15000));
 </script>
+<script src="manette.js"></script>
 </body>
 </html>
