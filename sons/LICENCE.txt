@@ -1,0 +1,2 @@
+Bruitages : banques sous licence CC0 1.0 (domaine public), dont Kenney (kenney.nl), OpenGameArt et Freesound,
+via les paquets npm game-sound-effects et @fastmotion/sfx. Jingles et musiques composés pour le jeu.
