@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Le meilleur kebab</string>
+    <string name="title_activity_main">Le meilleur kebab</string>
+    <string name="package_name">fr.brochigny.meilleurkebab</string>
+    <string name="custom_url_scheme">fr.brochigny.meilleurkebab</string>
+</resources>

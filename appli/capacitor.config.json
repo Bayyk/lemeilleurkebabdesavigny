@@ -1,0 +1,8 @@
+{
+  "appId": "fr.brochigny.meilleurkebab",
+  "appName": "Le meilleur kebab",
+  "webDir": "www",
+  "backgroundColor": "#15163a",
+  "ios": { "contentInset": "never", "scrollEnabled": false, "allowsLinkPreview": false },
+  "android": { "allowMixedContent": false }
+}
