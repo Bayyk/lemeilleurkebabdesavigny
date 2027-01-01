@@ -3,7 +3,7 @@
 Ce dossier emballe le jeu dans une vraie application. Le code du jeu reste au même endroit : ici, on le copie.
 
 ## Une seule fois
-1. Installer Node 22 (ou plus récent) et Xcode, depuis l'App Store du Mac.
+1. Installer Node 24 (ou plus récent) et Xcode, depuis l'App Store du Mac.
 2. Créer un compte développeur Apple sur developer.apple.com (99 $ par an).
 3. Dans ce dossier : `npm install`
 
