@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>TEST - Le meilleur kebab</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="Le meilleur kebab de Brochigny, un jeu de plateforme 3D pour mobile, en français. On incarne un chef kebabier qui court sur les toits de Brochigny-sur-Sauce, ramasse pain, viande, salade, tomate, sauce et frites, et échappe à Laurent le gourmand. Décor : gare centrale, rue Aristide Briand, parc du Grand-Four, château, stade et A6. Cinq niveaux dont une descente en snowboard et un duel final, quatorze personnages, comptes joueurs et classement. Vue de dos, joystick, bouton Sauter, 5 vies.">
+<meta name="claude:search" content="Le meilleur kebab de Brochigny, un jeu de plateforme 3D pour mobile, en français. On incarne un chef kebabier qui court sur les toits de Brochigny-sur-Sauce et autour du monde pour retrouver les cinq morceaux de la recette de son grand-père, volée par le Baron Mayo. Cinq mondes, cinquante niveaux, un duel final, seize personnages, un kebab à faire grandir, comptes joueurs et classement.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-180.png">
@@ -2975,7 +2975,7 @@ function profilAncien(){ const x=rangXp(), s=S.g.st, d=s.temps||0; html('cProfil
 function deconnecter(){ const f=()=>{ if(S.nom){ S.nom=''; S.jeton=null; S.j=NEUF(); S.g=NEUFG(); missionsDuJour(); equiper(); majMoi(); garder(); } onglet(total(S.j)?1:0); aller('auth'); }; if(S.nom) modale('<h2>Se déconnecter ?</h2><p>Ta progression reste sur ton compte. Il te faudra ton code pour revenir.</p><button class="go" data-a="oui">Se déconnecter</button><button class="alt" data-a="non">Annuler</button>',a=>a==='oui'&&f()); else f(); }
 // ----- Paramètres -----
 function reglages(){ const o=S.opt, int=(k,t,d='')=>`<div class="lg"><span>${t}${d?`<small>${d}</small>`:''}</span><button class="inter" role="switch" aria-label="${t}" aria-checked="${!!o[k]}" data-k="${k}"></button></div>`, tri=(k,t,l)=>`<div class="lg"><span>${t}</span><div class="trio">${l.map((x,i)=>`<button data-t="${k}" data-v="${i}" aria-pressed="${o[k]===i}">${x}</button>`).join('')}</div></div>`, vol=(k,t)=>`<div class="lg"><label for="v-${k}">${t}</label><input type="range" id="v-${k}" min="0" max="100" step="5" value="${o[k]}"></div>`, lien=(k,t,d)=>`<button class="lg" data-l="${k}"><span>${t}${d?`<small>${d}</small>`:''}</span><span>›</span></button>`;
-  html('cReg','<h3 style="margin-top:0">Son</h3><div class="bloc">'+vol('mus','Musique')+vol('eff','Bruitages')+'</div><h3>Commandes</h3><div class="bloc">'+tri('sens','Joystick',['Doux','Normal','Vif'])+tri('taille','Taille des boutons',['Petits','Moyens','Grands'])+int('gauche','Mode gaucher','Joystick à droite, boutons à gauche')+int('vib','Vibrations','Sur les téléphones Android')+'</div><h3>Affichage</h3><div class="bloc">'+tri('style','Style',['Mix','Clair','Nuit'])+tri('qual','Qualité',['Auto','Belle','Rapide'])+int('sec','Secousses de l\'image')+int('cons','Messages pendant la partie','« Sam et Adam boivent des bières », etc.')+'</div><h3>Compte</h3><div class="bloc">'+lien('compte',S.nom?`Connecté : ${sain(S.nom)}`:'Tu joues sans compte',S.nom?'Se déconnecter':'Créer un compte ou se connecter')+lien('profil','Mon profil')+'</div><h3>Aide</h3><div class="bloc">'+lien('sig','Signaler un problème ou une idée')+lien('aide','Comment jouer')+lien('news','Nouveautés')+lien('installer','Installer sur mon téléphone')+lien('tuto','Revoir les explications')+'</div>'+(TEST?`<h3>Version test</h3><div class="bloc"><div class="lg"><span>Tout débloquer</span><button class="inter" role="switch" aria-label="Tout débloquer" aria-checked="${debloque}" data-d></button></div></div>`:'')+'<button class="alt" data-l="defaut" style="width:100%">Remettre les réglages d\'origine</button><p style="text-align:center;margin-top:14px;font-size:13px">Version 128.0. Fait à Brochigny.</p>');
+  html('cReg','<h3 style="margin-top:0">Son</h3><div class="bloc">'+vol('mus','Musique')+vol('eff','Bruitages')+'</div><h3>Commandes</h3><div class="bloc">'+tri('sens','Joystick',['Doux','Normal','Vif'])+tri('taille','Taille des boutons',['Petits','Moyens','Grands'])+int('gauche','Mode gaucher','Joystick à droite, boutons à gauche')+int('vib','Vibrations','Sur les téléphones Android')+'</div><h3>Affichage</h3><div class="bloc">'+tri('style','Style',['Mix','Clair','Nuit'])+tri('qual','Qualité',['Auto','Belle','Rapide'])+int('sec','Secousses de l\'image')+int('cons','Messages pendant la partie','« Sam et Adam boivent des bières », etc.')+'</div><h3>Compte</h3><div class="bloc">'+lien('compte',S.nom?`Connecté : ${sain(S.nom)}`:'Tu joues sans compte',S.nom?'Se déconnecter':'Créer un compte ou se connecter')+lien('profil','Mon profil')+'</div><h3>Aide</h3><div class="bloc">'+lien('sig','Signaler un problème ou une idée')+lien('aide','Comment jouer')+lien('news','Nouveautés')+lien('installer','Installer sur mon téléphone')+lien('tuto','Revoir les explications')+'</div>'+(TEST?`<h3>Version test</h3><div class="bloc"><div class="lg"><span>Tout débloquer</span><button class="inter" role="switch" aria-label="Tout débloquer" aria-checked="${debloque}" data-d></button></div></div>`:'')+'<button class="alt" data-l="defaut" style="width:100%">Remettre les réglages d\'origine</button><p style="text-align:center;margin-top:14px;font-size:13px">Version 129.0. Fait à Brochigny.</p>');
   sur('cReg','[data-k]',e=>{ o[e.dataset.k]=o[e.dataset.k]?0:1; appliquer(); reglages(); }); sur('cReg','[data-t]',e=>{ o[e.dataset.t]=+e.dataset.v; appliquer(); reglages(); }); sur('cReg','[data-d]',()=>{ debloque=!debloque; reglages(); }); for(const k of ['mus','eff']){ $('v-'+k).style.setProperty('--v',(o[k]-$('v-'+k).min)/($('v-'+k).max-$('v-'+k).min)*100+'%'); $('v-'+k).oninput=e=>{ e.target.style.setProperty('--v',(e.target.value-e.target.min)/(e.target.max-e.target.min)*100+'%'); o[k]=+e.target.value; appliquer(); }; $('v-'+k).onchange=()=>0; }
   sur('cReg','[data-l]',e=>{ const l=e.dataset.l; if(l==='sig') ouvreTel('sig'); else if(l==='compte') deconnecter(); else if(l==='installer') installer(); else if(l==='defaut'){ S.opt={...OPT0}; appliquer(); reglages(); toast('Réglages remis à zéro'); } else if(l==='tuto'){ S.g.li={}; sauver(); toast('Les explications reviendront à la prochaine partie'); } else aller(l); }); }
 function appliquer(){ document.body.classList.toggle('v1',S.opt.style===1); document.body.classList.toggle('v2',S.opt.style===2); document.body.classList.toggle('gauche',!!S.opt.gauche); document.documentElement.style.setProperty('--k',[.72,.86,1][S.opt.taille]); const q=S.opt.qual; PR=q===1?Math.min(devicePixelRatio,2.5):q===2?1:Math.min(devicePixelRatio,2); sun.castShadow=q!==2; ren.setPixelRatio(PR); size(); garder(); }
@@ -6244,7 +6244,7 @@ let paN=0, orN=null, airS=0, vyS=0; function majSons(dt){ if(panV) panV.visible=
   if(P.on){ if(airS>.12&&vyS<-3&&!P.on.bond) joue('atterrit',clamp((-vyS-6)/14,0,1)); airS=0; if(n!==paN&&sp>2&&!(P.gl>0)&&!(P.rou>0)) joue('pas',solDe(),clamp(sp/7,.5,1.1)); } else { airS+=dt; vyS=P.vy; } paN=n; }
 
 /* ================= LA PROGRESSION : une chose à la fois (version 36) ================= */
-const VERSION='128';
+const VERSION='129';
 /* Niveaux finis qu'il faut pour ouvrir chaque partie du jeu. Pour changer l'ordre, on ne touche qu'ici */
 const DEB=[
  {k:'kebab',n:1,i:'boutique',t:'Ton kebab',d:'Tu as rapporté des ingrédients. Ouvre ta caravane, sers tes premiers clients et fais-la grandir.',b:'Voir mon kebab',f:()=>entrerResto()},
@@ -9496,6 +9496,49 @@ const volR=h=>{ const g=P.lu?10.4:29, D=P.vy*P.vy+2*g*(P.y-h); return D<0?0:(P.v
   const v=clamp((bz-P.z)/T,-V*1.12,1.5); P.vz+=(v-P.vz)*Math.min(1,dt*70); if(d.bond&&Math.abs(inp.x)<.45&&Math.abs(P.x+P.vx*T-q.x)<3.2) P.x+=clamp(q.x-P.x-P.vx*T,-1,1)*3*dt; }; }
 /* les salles secrètes ont leur propre moteur : même règle sur leurs toiles */
 { const f=majSec; majSec=function(dt){ f(dt); const S=P.sec; if(!S||S.st!=='jeu'||!S.pl) return; if(P.on){ S.der=P.on; return; } if(S.reb) S.der=S.cu; const d=S.der; if(!d||inp.y>=-.2||P.stun>0) return; let q=null; for(const p of S.pl) if(p!==d&&!p.off&&p.z<d.z-1&&(!q||p.z>q.z)) q=p; if(!q||!(q.bond||d.bond)||P.z<q.z-q.d/2-.6) return; const D=P.vy*P.vy+58*(P.y-q.top); if(D<0) return; const T=(P.vy+Math.sqrt(D))/29; if(T<.04) return; P.vz+=(clamp((q.z-P.z)/T,-VITESSE_JOUEUR*1.12,1.5)-P.vz)*Math.min(1,dt*70); }; }
+/* ================= 129 : LA COHÉRENCE ================= */
+/* Les dix niveaux du 113 n'avaient pas leurs trois défis : fiche incomplète et conseil d'accueil en erreur */
+{ const TI={}; TI[K_RIO]=147; TI[K_FRI]=151; TI[K_PLA]=169; TI[K_HUI]=160; TI[K_CAI]=160; TI[K_EVI]=150; TI[K_VIL]=156; TI[K_FOR]=153; TI[K_BRI]=157; TI[K_PAL]=170; const QUI=['tommy','dany','tristan','joachim','vigile','sam','dydou','cass','capitaine','antoine','yanis','mika','adam'], vu={}, der=[]; TPS9[K_RIO]=90;
+  for(const k of SUITE_N) if(DEFIS9[k]) for(const [t,n] of DEFIS9[k]) if(t==='av') vu[n]=(vu[n]||0)+1;
+  for(const k of SUITE_N) if(!DEFIS9[k]){ SBN9[k]=3; ING9[k]=TI[k]; const i=SUITE_N.indexOf(k), l=QUI.filter(p=>SEUILS[p]<=i&&!der.includes(p)), m=Math.min(...l.map(p=>vu[p]||0)), q=l.find(p=>(vu[p]||0)===m); vu[q]=m+1; der.push(q); DEFIS9[k]=[['tp',tpsD(k)],['av',q],[['jt',3],['sb',3],['in',Math.floor(TI[k]*.82/5)*5],['pa',0]][(der.length-1)%4]]; } }
+/* La difficulté affichée monte sans redescendre d'un cran pour rien, et les gardiens le disent */
+for(const [k,d] of [[K_CHA,'Difficile'],[K_FAN,'Difficile'],[K_RIO,'Très dur'],[4,'Très dur'],[K_IST,'Gardien'],[K_GEA,'Gardien'],[K_GOL,'Gardien']]) NIVEAUX[k].diff=d;
+/* Les messages : au bon niveau, et jamais d'un pote qu'on n'a pas encore rencontré */
+{ const B=Object.fromEntries(MSG.map(m=>[m.k,m])), L=[
+ ['a'],['b'],['c'],
+ ['d','sam',2,['Le Baron a envoyé des types sur les toits. Tout en jaune, lunettes noires.','Un bon enchaînement et ils dorment. Renvoie-leur leur mayo.'],30],
+ ['e'],['f','sam',3,['Belle course au parc. Les canards s\'en remettent doucement.'],40],
+ ['g','mika',4,['La boutique est ouverte : des tenues, et de quoi t\'équiper.'],0,B.g],
+ ['h','mika',4,['Un pompier est passé à la caravane. Trois kebabs d\'un coup. Il s\'appelle Laurent.','Garde un œil sur ton comptoir : il a toujours faim.']],
+ ['i'],['j'],
+ ['l','adam',7,['J\'ai suivi le Baron pendant ma ronde. Il a rendez-vous à l\'usine.','Il prépare quelque chose avec un camion. Un gros.']],
+ ['p','sam',8,['Le chantier, c\'est validé. Serre bien ton tablier pour l\'usine, ça souffle.'],50],
+ ['r'],['s','adam',9,['Un camion à mayo fonce vers le resto. Les bouches d\'incendie marchent encore, je dis ça.']],
+ ['u'],['o','mika',10,['Tu es au classement de Brochigny. Va voir qui est devant.'],0,B.o],
+ ['g1'],['g2','mika',13,['Dans le souterrain, le courant saute tout le temps. J\'ai accroché une lampe à ton tablier.']],
+ ['m','tommy',14,B.m.t,40],
+ ['g3','tristan',15,['Sur le toit du train, ça souffle fort. Pousse le joystick contre le vent.','Mes lunettes y sont restées.'],60],
+ ['q','cass',17,['J\'ai peut-être emprunté l\'horaire du Baron. Il a un train à prendre, et pas comme passager.','Tu ne sais pas d\'où ça vient.']],
+ ['g4','baron',19],['g5','tristan',19],
+ ['v','dany',20,['Le Baron a déraillé. Toute la ville en parle, mais tout bas.','Il ouvre des boutiques partout dans le monde. La première est à la plage, à Lloret.'],150],
+ ['w3a','yanis',27,['Rio, en plein carnaval ! J\'ai déjà mis le costume. Le kimono, oui.'],60],
+ ['w','vigile',28],
+ ['w4','capitaine',29,['Istanbul, moussaillon ! Le troisième morceau est tout en haut de la tour.','Les tapis volent, là-bas. J\'ai fui sur l\'un d\'eux.']],
+ ['m1','baron',30,['Alors, petit chef ? Vraiment petit, maintenant.','Ma mayo fait toujours son effet.']],
+ ['m2','mika',31,['Garde ton téléphone allumé. À ta taille, c\'est le seul moyen de te retrouver.'],60],
+ ['m3','antoine',32,['La jungle de salade ! Certaines feuilles se referment.','La chenille, elle, est gentille. Enfin je crois.']],
+ ['m4','sam',36,['Un client a vu quelqu\'un courir dans la friteuse. Je lui ai dit que c\'était une frite.'],60],
+ ['m5','baron',39,['J\'ai fait goûter ma mayo à Laurent. Il en a repris. Plusieurs fois.','Lève les yeux.']],
+ ['z','laurent',40,['Je suis rassasié. Pour la première fois de ma vie.','Désolé pour les coups de pied géants. Je cours avec toi quand tu veux.'],200],
+ ['m6','joachim',41,['Le dernier morceau est dans la glace. C\'est mon rayon.','Ma doudoune est à toi, si tu la demandes.'],60],
+ ['m7','dydou',47,['J\'ai croisé ta baleine en plein vol. Elle avait la priorité.'],60],
+ ['m8','cass',48,['Le colosse garde le congélateur du Baron. Le dernier morceau est derrière lui.','J\'avais la clé. Je l\'ai perdue. Pour de vrai, cette fois.']],
+ ['m9','adam',49,['Le Baron t\'attend sur la place. Vas-y.','On est tous derrière toi.'],100],
+ ['m10','mika',50,['Il y a la queue jusqu\'à la gare. Pour ton kebab.','Ton grand-père aurait adoré.'],300]];
+ const N=L.map(([k,de,n,t,or,b])=>{ const a=B[k]||{k}; if(!de) return a; const m={k,de,n,t:t||a.t}; if(or) m.or=or; if(b){ m.b=b.b; m.f=b.f; } return m; });
+ MSG.splice(0,MSG.length,...N); }
+/* Un joueur déjà avancé ne reçoit pas quinze messages d'un coup */
+{ const f=majMsg; majMsg=function(){ const g=S.g, o=g.ms||(g.ms={}), n=nbNivFinis(); if(!g.ms9){ if(g.msI) for(const m of MSG) if(m.n<n&&!o[m.k]) o[m.k]=3; g.ms9=1; } return f.apply(this,arguments); }; }
 FX=1;
 </script>
 </body>
